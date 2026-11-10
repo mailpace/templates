@@ -1,90 +1,192 @@
 <div align="center">
-  <p><a href="https://mailpace.com" target="_blank"><img src="https://docs.mailpace.com/img/logo.png" width="200" alt="mailpace Logo"></a></p>
-  <p>A set of gorgeous Transactional HTML Email Templates built on TailwindCSS</p>
-  <div>
+  <p>
+    <a href="https://mailpace.com" target="_blank">
+      <img src="https://docs.mailpace.com/img/logo.png" width="88" alt="MailPace">
+    </a>
+  </p>
+  <h1>Transactional email templates</h1>
+  <p>Modern, responsive, dark-mode-ready emails built with Maizzle and Tailwind CSS.</p>
 
   [![License][license-shield]][license]
-
-  </div>
+  [![Maizzle][maizzle-shield]][maizzle]
+  [![Tailwind CSS][tailwind-shield]][tailwind]
 </div>
+
+---
 
 ## About
 
-This is a collection of gorgeous HTML transactional email templates, built using [Maizzle](https://maizzle.com/) and [Tailwind CSS](https://tailwindcss.com/).
+A set of production-ready transactional email templates for the moments that
+matter: welcoming new users, confirming an address, resetting a password,
+sending a receipt, flagging a new sign-in, and closing an account.
 
-They are completely free and you can use them anywhere you like, although of course we recommend using our very own transactional email provider, [mailpace](https://mailpace.com)
+Every template is:
 
-And yes, they support Dark Mode out of the box :)
+- **Responsive** down to small phones, with a 600px desktop layout.
+- **Dark-mode ready**, using `prefers-color-scheme` compatible styles.
+- **Built for real inboxes**, with Outlook (MSO) fallbacks handled by Maizzle's
+  render-tested components.
+- **Accessible**, with semantic headings, descriptive link text, image alt text,
+  and an email `role="article"` landmark.
+- **Written as Vue single-file components**, so data, conditionals and loops are
+  plain JavaScript instead of fragile string templating.
+- **Shipped with plaintext versions** for the text part of multipart emails.
 
-![Screenshot of HTML transactional emails](screenshot.png)
+Yes, they are completely free to use anywhere. If you need a brilliant
+transactional email provider, we would of course love you to try
+[MailPace](https://mailpace.com).
 
-## Show me the templates!
+![Screenshot of the MailPace transactional email templates](screenshot.png)
 
-- **Welcome** Send a welcome email to users with a call to action [Live Preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/welcome.html)
-- **Email Confirmation** Confirm a new email address [Live Preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/confirmation.html)
-- **Password Reset** Reset a user's password [Live Preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/password_reset.html)
-- **Receipt** Example product receipt email [Live Preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/receipt.html)
-- **Security Alert** Example security alert email [Live Preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/security_alert.html)
-- **Account Deleted** Notify a user on account deletion [Live Preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/account_deleted.html)
+## Templates
 
-## Using the Templates
+| Template | What it does | Preview |
+| --- | --- | --- |
+| **Welcome** | Onboard a new user with a clear next step | [Live preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/welcome.html) |
+| **Email confirmation** | Confirm a new email address | [Live preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/confirmation.html) |
+| **Password reset** | Help a user choose a new password | [Live preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/password_reset.html) |
+| **Receipt** | Send an itemised order receipt | [Live preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/receipt.html) |
+| **Security alert** | Confirm a new sign-in | [Live preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/security_alert.html) |
+| **Account deleted** | Confirm an account has been closed | [Live preview](https://htmlpreview.github.io/?https://github.com/mailpace/templates/blob/main/dist/account_deleted.html) |
 
-Production-ready templates are located in [/dist](./dist). To use them copy them into your application as email templates and modify any variables you want to include as per your application / sending software.
+## Using the templates
 
-You can use [Maizzle's render method](https://maizzle.com/docs/nodejs/) to integrate with web application frameworks like Rails, Laravel and more.
+Compiled templates live in [`dist`](./dist). Each email is available as both
+`.html` and `.txt`:
 
-## Modifying the Templates
+```text
+dist/
+├── account_deleted.html
+├── account_deleted.txt
+├── confirmation.html
+├── confirmation.txt
+├── password_reset.html
+├── password_reset.txt
+├── receipt.html
+├── receipt.txt
+├── security_alert.html
+├── security_alert.txt
+├── welcome.html
+└── welcome.txt
+```
 
-While you can modify templates in the `dist/` folder directly, it's not recommended as you lose a lot of the pre-processing benefits. Instead follow these instructions:
+Copy the files you need into your application or pass them to your sending
+software. Replace the example URLs, copy and data with your own.
 
-1. Clone this repository
+You can also integrate Maizzle's [`render()`](https://maizzle.com/docs/api/utilities#render)
+function into Node.js applications and frameworks such as Rails or Laravel.
 
-2. Install dependencies
+## Customising
 
-   ```sh
-   npm i -g @maizzle/cli
-   cd templates
-   npm install
-   ```
+Templates are Vue components. Sample data lives at the top of each file in a
+`<script setup>` block, so it is easy to see what to replace:
 
-3. Start Development
+```vue
+<script setup>
+const firstName = 'Alex'
+</script>
 
-   ```sh
-   npm run dev
-   ```
+<template>
+  <EmailLayout ...>
+    <Heading>Welcome, {{ firstName }}.</Heading>
+  </EmailLayout>
+</template>
+```
 
-4. Modify the templates
+Use `v-if` for conditional sections and `v-for` for lists such as order items or
+sign-in details.
 
-   You can see detailed instructions in the [Maizzle Docs](https://maizzle.com)
+### Shared components
 
-5. Build for Production
+The look and feel is defined once, in [`components`](./components):
 
-   ```sh
-   npm run build
-   ```
-   Your modified templates will be available in `./dist/`
+| Component | Purpose |
+| --- | --- |
+| `EmailLayout.vue` | Document shell, card, spacing, title and preheader |
+| `BrandHeader.vue` | Masthead with logo and eyebrow text |
+| `EmailFooter.vue` | Footer links and plaintext fallback |
+| `Callout.vue` | Neutral, info, warning, success and danger callouts |
+| `DetailRow.vue` | Two-column label/value rows |
+| `OrderItem.vue` | Receipt line item |
+| `StatusBadge.vue` | Small status pills such as “Paid” |
 
-## More Documentation
+Change the palette, typography or spacing in these components and every template
+follows.
 
-Maizzle documentation is available at https://maizzle.com
+## Development
 
-## Issues, Fixes & PRs
+Requires Node.js 20 or newer.
 
-If you find any issues please open a PR here, or contact support@mailpace.com. If you find the templates useful, please contribute back with more templates.
+```sh
+git clone https://github.com/mailpace/templates.git
+cd templates
+npm install
+npm run dev
+```
 
-## Want to send transactional emails through an Independent 💪, privacy-focused 🕵️ and eco-friendly 🌱 provider?
+The dev server gives you live previews at `http://localhost:3000`.
 
-Sign up for an account at [MailPace](https://mailpace.com)
+### Build
+
+```sh
+npm run build
+```
+
+This writes minified HTML and plaintext files to `dist/`. To inspect readable,
+pretty-printed HTML instead:
+
+```sh
+npm run build:pretty
+```
+
+### Project structure
+
+```text
+.
+├── components/          # Shared Vue email components
+├── emails/              # One .vue file per template
+├── dist/                # Generated HTML and plaintext
+├── maizzle.config.ts    # Build configuration
+├── tailwind.css         # Tailwind / MailPace email preset
+└── package.json
+```
+
+## A few technical notes
+
+- Built with **Maizzle 6**, **Vue 3** and **Tailwind CSS 4**.
+- CSS is inlined and purged, class names are made email-safe, and colors are
+  converted to six-digit hex for compatibility.
+- Buttons use Maizzle's `<Button>` component, which handles Outlook padding
+  without VML.
+- Images use the `<Img>` component and are served from
+  `https://docs.mailpace.com/img/`. Update `url.base` in `maizzle.config.ts` to
+  use your own asset host.
+- The build runs in GitHub Actions, and fails if any template or plaintext
+  output is missing.
+
+## More documentation
+
+- [Maizzle documentation](https://maizzle.com/docs)
+- [Tailwind CSS documentation](https://tailwindcss.com/docs)
+- [MailPace documentation](https://docs.mailpace.com)
+
+## Issues and pull requests
+
+Found a problem or have a template idea? Open an issue or pull request on
+[GitHub](https://github.com/mailpace/templates), or email
+[support@mailpace.com](mailto:support@mailpace.com).
+
+## Want to send transactional email through an independent, privacy-focused and eco-friendly provider?
+
+Sign up for an account at [MailPace](https://mailpace.com).
 
 ## License
 
 This code is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-[npm]: https://www.npmjs.com/package/mailpace/templates
-[npm-stats]: https://npm-stat.com/charts.html?package=%40mailpace%2Ftemplates&from=2019-03-27
-[npm-version-shield]: https://img.shields.io/npm/v/mailpace/templates.svg?style=flat-square
-[npm-stats-shield]: https://img.shields.io/npm/dt/mailpace/templates.svg?style=flat-square&color=6875f5
-[github-ci]: https://github.com/mailpace/templates/actions
-[github-ci-shield]: https://img.shields.io/github/workflow/status/mailpace/cli/Node.js%20CI?style=flat-square
 [license]: ./LICENSE
 [license-shield]: https://img.shields.io/github/license/mailpace/templates.svg?style=flat-square&color=0e9f6e
+[maizzle]: https://maizzle.com
+[maizzle-shield]: https://img.shields.io/badge/Maizzle-6-0e9f6e.svg?style=flat-square
+[tailwind]: https://tailwindcss.com
+[tailwind-shield]: https://img.shields.io/badge/Tailwind_CSS-4-38bdf8.svg?style=flat-square

@@ -1,0 +1,65 @@
+Your MailPace receipt
+
+Order confirmed
+
+Thanks for your order
+
+We have received your payment and your order is being prepared. This email is your receipt — no further payment is needed.
+
+Paid
+
+10 November 2026
+
+Stark Graphic T
+
+Black / Medium · Qty 1
+
+£24.00
+
+Everyday Tote
+
+Natural canvas · Qty 2
+
+£12.00
+
+Enamel Pin Set
+
+Set of three · Qty 1
+
+£6.00
+
+Subtotal
+
+£42.00
+
+Shipping
+
+£4.00
+
+VAT (20%)
+
+£9.20
+
+Total
+
+£55.20
+
+View order details
+
+https://example.com/orders/MP-10482
+
+Payment
+
+Visa ending 4242
+
+Order
+
+MP-10482
+
+Need a full VAT invoice? Download the PDF.
+
+https://example.com/invoices/MP-10482.pdf
+
+This order will appear as “MAILPACE LTD” on your statement.
+
+-- Powered by MailPace — fast, private transactional email. You are receiving this transactional message because you have an account with us. © 2026 MailPace. Made in the UK.

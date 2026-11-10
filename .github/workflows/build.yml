@@ -1,0 +1,43 @@
+name: Build templates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build templates
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          for template in welcome confirmation password_reset receipt security_alert account_deleted; do
+            test -s "dist/${template}.html"
+            test -s "dist/${template}.txt"
+          done
+          ! grep -R "undefined" dist
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: email-templates
+          path: dist
+          retention-days: 7

@@ -1,0 +1,39 @@
+Welcome to MailPace
+
+Welcome aboard
+
+Welcome, Alex.
+
+Your MailPace account is ready. You now have a fast, private way to send transactional email — no tracking pixels, no noise, just delivery.
+
+Open your dashboard
+
+https://app.mailpace.com
+
+What happens next
+
+1
+
+Set up your sending domain
+
+Add your domain in the dashboard and publish the DNS records we generate. Most people are done in five minutes.
+
+2
+
+Send a test email
+
+Use the dashboard or API to send your first message and confirm everything is wired up correctly.
+
+3
+
+Go live
+
+Switch from test mode to live and start sending. We take care of delivery, retries and bounces.
+
+Need a hand? Reply to this email or contact support@mailpace.com
+
+mailto:support@mailpace.com
+
+— a real engineer will get back to you.
+
+-- Powered by MailPace — fast, private transactional email. You are receiving this transactional message because you have an account with us. © 2026 MailPace. Made in the UK.

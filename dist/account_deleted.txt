@@ -1,0 +1,23 @@
+Your MailPace account has been deleted
+
+Account closed
+
+Your account has been deleted
+
+This confirms that your MailPace account has been closed and you will not receive any further email from us. Thank you for spending time with us.
+
+What happens now
+
+Your account and API tokens have been disabled immediately.
+
+Any remaining personal data will be permanently removed within 30 days.
+
+This action cannot be undone, but we are always happy to welcome you back.
+
+Contact support
+
+mailto:support@mailpace.com
+
+Deleted by mistake? Reply to this email and we will do our best to help. If your data has already been purged, we may not be able to restore everything.
+
+-- Powered by MailPace — fast, private transactional email. You are receiving this transactional message because you have an account with us. © 2026 MailPace. Made in the UK.

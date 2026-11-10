@@ -1,0 +1,15 @@
+Confirm your email address
+
+One quick step
+
+Confirm your email address
+
+Click the button below to confirm this address and finish setting up your MailPace account. The link is valid for the next 24 hours.
+
+Confirm email address
+
+https://example.com/confirm?token=example-token
+
+If you did not create a MailPace account, you can safely ignore this email — nothing will happen until the address is confirmed.
+
+-- Powered by MailPace — fast, private transactional email. You are receiving this transactional message because you have an account with us. © 2026 MailPace. Made in the UK.

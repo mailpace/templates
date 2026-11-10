@@ -1,0 +1,43 @@
+New sign-in to your MailPace account
+
+Security alert
+
+New sign-in to your account
+
+We noticed a new sign-in to your MailPace account. If this was you, there is nothing else you need to do. If it was not, please secure your account right away.
+
+Sign-in details
+
+Date and time
+
+10 November 2026 at 14:32 (GMT)
+
+Device
+
+MacBook Pro
+
+Browser
+
+Firefox 145
+
+Location
+
+London, United Kingdom
+
+IP address
+
+203.0.113.42
+
+Yes, this was me
+
+https://example.com/security/confirm-session
+
+Wasn't you? Reset your password
+
+https://example.com/reset-password
+
+immediately and review the active sessions in your account. If you need help, contact support@mailpace.com.
+
+mailto:support@mailpace.com
+
+-- Powered by MailPace — fast, private transactional email. You are receiving this transactional message because you have an account with us. © 2026 MailPace. Made in the UK.
